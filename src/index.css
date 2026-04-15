@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-natural-bg: #FFFDF0;
+  --color-natural-ink: #5D534A;
+  --color-natural-header: #FFE8A1;
+  --color-natural-header-shadow: #F4D06F;
+  --color-natural-pink: #D85A7F;
+  --color-natural-pink-light: #FFD1DC;
+  --color-natural-border: #F0EAD6;
+  --color-natural-canvas-border: #E5E0D0;
+  --color-natural-blue-light: #E0F4FF;
+  --color-natural-blue: #7BB6E1;
+  --color-natural-green: #50C878;
+  --color-natural-green-shadow: #3E9E5E;
+  --color-natural-coral: #FF7F50;
+  --color-natural-coral-shadow: #E66C3E;
+}
+
+@layer base {
+  body {
+    @apply bg-natural-bg text-natural-ink font-sans overflow-hidden;
+  }
+}
+
+@layer components {
+  .btn-natural-main {
+    @apply relative bg-natural-green text-white rounded-[20px] font-extrabold transition-all duration-100 
+           shadow-[0_6px_0_#3E9E5E] active:shadow-none active:translate-y-[6px] flex items-center justify-center gap-2;
+  }
+  
+  .btn-natural-secondary {
+    @apply relative bg-natural-coral text-white rounded-[15px] font-bold transition-all duration-100 
+           shadow-[0_4px_0_#E66C3E] active:shadow-none active:translate-y-[4px] flex items-center justify-center;
+  }
+
+  .btn-natural-header {
+    @apply px-6 py-2 bg-white/50 rounded-full font-bold text-natural-ink border-2 border-natural-border hover:bg-white/80 transition-all;
+  }
+  
+  .panel-natural {
+    @apply bg-white rounded-[25px] border-4 border-natural-border shadow-sm p-4 flex flex-col gap-3;
+  }
+
+  .tool-btn-natural {
+    @apply bg-[#F7F7F7] border-3 border-[#DDD] rounded-[15px] p-2 flex flex-col items-center gap-1 transition-all;
+  }
+
+  .tool-btn-natural.active {
+    @apply bg-natural-pink-light border-natural-pink;
+  }
+
+  .style-option-natural {
+    @apply flex items-center gap-3 p-2 border-2 border-[#EEE] rounded-[15px] transition-all cursor-pointer;
+  }
+
+  .style-option-natural.active {
+    @apply bg-natural-blue-light border-natural-blue;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-natural-ink/20 rounded-full;
+}
